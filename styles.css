@@ -1,0 +1,880 @@
+/* Reseteo básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #f4f4f4;
+    overflow-x: hidden; /* Corta cualquier cosa que se salga por los lados */
+    width: 100%;        /* Asegura que el cuerpo no sea más ancho que la ventana */
+    position: relative;
+}
+
+img {
+    max-width: 100%; /* La imagen nunca será más ancha que su caja contenedora */
+    height: auto;    /* Mantiene la proporción */
+}
+
+/* --- HEADER STYLES --- */
+.header-main {
+    display: flex;
+    justify-content: space-between; /* Separa logo a la izq y nav a la der */
+    align-items: center;
+    padding: 15px 40px;
+    background: linear-gradient(90deg, #001f3f 0%, #003366 100%); /* Azul profundo académico */
+    color: white;
+    border-bottom: 3px solid #00d4ff; /* Línea de luz futurista (cian) */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Contenedor del Logo y Texto */
+.brand-container {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Espacio entre logo y texto */
+}
+
+.logo-img {
+    height: 60px; /* Tamaño controlado del logo */
+    width: auto;
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.3)); /* Brillo sutil */
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column; /* Uno encima del otro */
+    line-height: 1.2;
+}
+
+.title-top {
+    font-family: 'Orbitron', sans-serif; /* Fuente tecnológica para el acrónimo */
+    font-size: 1.4rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: #ffffff;
+    text-shadow: 0 0 5px rgba(0, 212, 255, 0.5); /* Pequeño resplandor */
+}
+
+.title-bottom {
+    font-size: 0.7rem;
+    color: #d1e8ff; /* Azul muy claro para contraste */
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+/* Navegación */
+.nav-menu ul {
+    list-style: none;
+    display: flex;
+    gap: 30px; /* Espacio entre enlaces */
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+/* Efecto Hover Futurista */
+.nav-menu a:hover {
+    color: #00d4ff; /* Cambio a cian al pasar el mouse */
+}
+
+/* La línea animada debajo de los links */
+.nav-menu a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: #00d4ff;
+    transition: width 0.3s ease;
+}
+
+.nav-menu a:hover::after {
+    width: 100%;
+}
+
+/* --- CAROUSEL STYLES --- */
+.carousel-container {
+    margin-top: 5px; /* La separación solicitada */
+    position: relative;
+    width: 100%;
+    overflow: hidden; /* Oculta las imágenes que están "esperando" a los lados */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.carousel-slide {
+    display: flex;
+    width: 100%;
+    height: auto;
+    transition: transform 0.5s ease-in-out; /* Animación de deslizamiento suave */
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: auto; /* Mantiene la proporción 2407x746 */
+    display: block;
+    object-fit: cover;
+}
+
+/* Botones Anterior / Siguiente */
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 31, 63, 0.7); /* Azul oscuro semitransparente */
+    color: #00d4ff; /* Cian futurista */
+    border: 1px solid #00d4ff;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 1.5rem;
+    z-index: 10;
+    transition: all 0.3s ease;
+}
+
+.carousel-btn:hover {
+    background-color: #00d4ff;
+    color: #001f3f;
+    box-shadow: 0 0 10px #00d4ff; /* Resplandor neon */
+}
+
+#prevBtn { left: 20px; }
+#nextBtn { right: 20px; }
+
+/* Indicadores (Dots) */
+.carousel-dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+}
+
+.dot {
+    height: 12px;
+    width: 12px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    display: inline-block;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.dot.active, .dot:hover {
+    background-color: #00d4ff; /* Cian activo */
+    box-shadow: 0 0 5px #00d4ff;
+}
+
+/* --- MAIN CONTENT STYLES --- */
+.main-content {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto; /* Centra el contenido en pantallas grandes */
+    background-color: #ffffff;
+}
+
+/* Título de Bienvenida */
+.welcome-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.welcome-header h1 {
+    font-family: 'Orbitron', sans-serif;
+    color: #001f3f; /* Azul oscuro */
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.welcome-header .highlight {
+    color: #00d4ff; /* Texto cian para resaltar */
+}
+
+.welcome-header .subtitle {
+    font-size: 1.1rem;
+    color: #555;
+    font-weight: 400;
+}
+
+/* Título de Sección Objetivos */
+.section-title {
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+    color: #003366;
+    font-size: 2rem;
+    margin-bottom: 40px;
+    position: relative;
+    display: inline-block;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Línea decorativa debajo del título "Nuestros Objetivos" */
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60%;
+    height: 3px;
+    background-color: #00d4ff;
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+/* Contenedor de las Tarjetas (Grid) */
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Responsivo automático */
+    gap: 30px;
+}
+
+/* Estilo de la Tarjeta Individual */
+.objective-card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05); /* Sombra suave */
+    border-top: 4px solid #00d4ff; /* Borde superior futurista */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efecto Hover: La tarjeta se levanta */
+.objective-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 31, 63, 0.15);
+}
+
+/* Iconos dentro de las tarjetas */
+.icon-box {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    background: #eefbff; /* Fondo azul muy pálido */
+    width: 80px;
+    height: 80px;
+    line-height: 80px;
+    border-radius: 50%;
+    margin-left: auto;
+    margin-right: auto;
+    color: #003366;
+}
+
+.objective-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    color: #001f3f;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.objective-card p {
+    font-size: 0.95rem;
+    color: #666;
+    line-height: 1.6; /* Mejora la lectura */
+}
+
+/* --- FUNCTIONS SECTION STYLES --- */
+.functions-section {
+    margin-top: 20px; /* Separación de los objetivos */
+    padding: 40px;
+    background-color: #f8fbff; /* Un azul muy muy pálido, casi blanco */
+    border-radius: 15px; /* Bordes redondeados */
+    border-left: 5px solid #001f3f; /* Línea sólida institucional a la izquierda */
+    border-right: 5px solid #001f3f;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.functions-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Estilo de la lista */
+.tech-list {
+    list-style: none; /* Quitamos los puntos negros por defecto */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); /* Dos columnas automáticas */
+    gap: 20px 40px; /* Espacio entre filas y columnas */
+}
+
+.tech-list li {
+    position: relative;
+    padding-left: 25px; /* Espacio para el icono */
+    color: #444;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    transition: color 0.3s ease;
+}
+
+/* El icono personalizado (Flecha futurista) */
+.tech-list li::before {
+    content: '❯'; /* Carácter de flecha */
+    position: absolute;
+    left: 0;
+    top: 2px;
+    color: #00d4ff; /* Color Cian Neon */
+    font-weight: bold;
+    font-family: 'Orbitron', sans-serif; /* Usamos la fuente tecno para la flecha */
+}
+
+/* Efecto al pasar el mouse por encima de un texto */
+.tech-list li:hover {
+    color: #003366; /* Se oscurece el texto para destacar */
+}
+
+/* Ajuste para móviles: Que se vea en 1 sola columna si la pantalla es pequeña */
+@media (max-width: 768px) {
+    .tech-list {
+        grid-template-columns: 1fr; /* Una sola columna */
+    }
+}
+
+/* --- ORGANIZATION SECTION STYLES --- */
+.organization-section {
+    padding: 60px 20px;
+    background-color: #ffffff;
+    text-align: center;
+}
+
+.org-intro {
+    max-width: 700px;
+    margin: 0 auto 40px;
+    color: #666;
+}
+
+/* Red de Nodos (Regiones) */
+.nodes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.node-card {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    padding: 20px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: #001f3f;
+    transition: all 0.3s ease;
+    cursor: default;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.node-card strong {
+    font-size: 1.1rem;
+    display: block;
+    margin-top: 5px;
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* Efecto Hover Futurista en los Nodos */
+.node-card:hover {
+    border-color: #00d4ff;
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+    transform: scale(1.05);
+}
+
+/* Estilo especial para Veraguas (Sede actual) */
+.highlight-node {
+    background-color: #001f3f;
+    color: #fff;
+    border: 1px solid #00d4ff;
+}
+
+.highlight-node strong {
+    color: #00d4ff;
+}
+
+/* Separador Neon */
+.divider-neon {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+    margin: 60px 0;
+    opacity: 0.5;
+}
+
+/* Estructura Interna (3 Bloques) */
+.structure-flex {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.structure-box {
+    flex: 1;
+    min-width: 250px;
+    max-width: 350px;
+    background: #f0f4f8;
+    padding: 30px;
+    border-radius: 12px;
+    border-bottom: 4px solid #003366; /* Base sólida */
+    transition: transform 0.3s ease;
+}
+
+.structure-box:hover {
+    transform: translateY(-5px);
+    border-bottom-color: #00d4ff; /* Cambio de color al hover */
+}
+
+.struct-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.structure-box h4 {
+    color: #001f3f;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.section-title {
+    text-align: center; /* Centra el texto */
+    font-family: 'Orbitron', sans-serif;
+    color: #003366;
+    font-size: 2rem;
+    margin: 0 auto 40px; /* Margen automático a los lados para asegurar centrado */
+    position: relative;
+    display: block; /* Ocupa todo el ancho disponible */
+    
+    /* Eliminamos las propiedades problemáticas (left, transform) */
+    left: auto;
+    transform: none;
+}
+
+/* Ajuste de la línea debajo del título */
+.section-title::after {
+    content: '';
+    display: block;
+    width: 100px; /* Ancho fijo para la línea, se ve más elegante */
+    height: 3px;
+    background-color: #00d4ff;
+    margin: 10px auto 0; /* 'auto' aquí hace que la línea se centre sola */
+    border-radius: 2px;
+}
+
+/* --- FOOTER STYLES --- */
+.footer-main {
+    background: linear-gradient(90deg, #001f3f 0%, #003366 100%); /* Mismo azul profundo del header */
+    color: white;
+    padding: 20px 40px;
+    border-top: 3px solid #00d4ff; /* Borde de luz cian en la parte superior */
+    margin-top: 60px; /* Separación con el contenido anterior */
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between; /* Texto a la izq, Icono a la der */
+    align-items: center;
+}
+
+/* Estilo del texto */
+.copyright-text p {
+    font-size: 0.9rem;
+    font-weight: 400;
+    opacity: 0.9;
+}
+
+/* Marca del desarrollador */
+.tech-brand {
+    font-family: 'Orbitron', sans-serif; /* Tu toque personal futurista */
+    color: #00d4ff;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* Estilo del Icono de Instagram */
+.social-icon {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    transition: transform 0.3s ease;
+}
+
+.social-icon svg {
+    width: 100%;
+    height: 100%;
+    fill: white; /* Color inicial blanco */
+    transition: fill 0.3s ease, filter 0.3s ease;
+}
+
+/* Efecto Hover Futurista en el Icono */
+.social-icon:hover {
+    transform: scale(1.2); /* Crece un poco */
+}
+
+.social-icon:hover svg {
+    fill: #00d4ff; /* Se vuelve cian */
+    filter: drop-shadow(0 0 5px #00d4ff); /* Brilla como neón */
+}
+
+/* Responsivo para móviles */
+@media (max-width: 600px) {
+    .footer-container {
+        flex-direction: column; /* Uno debajo del otro en celular */
+        gap: 15px;
+        text-align: center;
+    }
+}
+
+/* --- ESTILOS DE INFORMACIÓN ACADÉMICA --- */
+
+.page-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.page-subtitle {
+    color: #666;
+    font-size: 1.1rem;
+    margin-top: 10px;
+}
+
+/* 1. Grid de Información General */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-bottom: 60px;
+}
+
+.info-card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border-top: 3px solid #003366; /* Azul institucional */
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    border-top-color: #00d4ff; /* Cambio a cian al hover */
+}
+
+.info-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.info-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    color: #001f3f;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.info-card p {
+    font-size: 0.9rem;
+    color: #555;
+    line-height: 1.5;
+}
+
+.info-card strong {
+    color: #003366;
+}
+
+/* 2. Estilos de Diplomados (Tarjetas Estilo Botón) */
+.diplomados-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 60px;
+}
+
+.diploma-card {
+    background: linear-gradient(135deg, #001f3f 0%, #003366 100%);
+    color: white;
+    padding: 25px;
+    border-radius: 8px;
+    width: 300px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.diploma-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    margin-bottom: 8px;
+    z-index: 2;
+    position: relative;
+}
+
+.diploma-card p {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    z-index: 2;
+    position: relative;
+}
+
+/* Efecto Hover Futurista */
+.diploma-card:hover {
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+    border-color: #00d4ff;
+    transform: scale(1.05);
+}
+
+/* 3. Estilos de Requisitos (Caja Dividida) */
+.req-box-container {
+    background-color: #f8fbff;
+    border: 2px solid #e0e0e0;
+    border-radius: 15px;
+    max-width: 900px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.req-header {
+    background-color: #003366;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
+
+.req-split {
+    display: flex;
+    flex-wrap: wrap; /* Para móviles */
+}
+
+.req-column {
+    flex: 1;
+    padding: 30px;
+    min-width: 280px;
+}
+
+.req-column h4 {
+    color: #001f3f;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #00d4ff;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+.req-column ul {
+    list-style: none;
+    padding: 0;
+}
+
+.req-column ul li {
+    padding: 8px 0;
+    border-bottom: 1px dashed #ccc;
+    color: #444;
+}
+
+.req-column ul li:last-child {
+    border-bottom: none;
+}
+
+/* Línea vertical divisoria (solo en PC) */
+.req-divider {
+    width: 1px;
+    background-color: #ddd;
+    margin: 20px 0;
+}
+
+@media (max-width: 768px) {
+    .req-split {
+        flex-direction: column;
+    }
+    .req-divider {
+        display: none; /* Se oculta en móvil */
+    }
+    .req-column {
+        border-bottom: 1px solid #eee;
+    }
+}
+
+/* --- PÁGINA DE CONTACTO --- */
+
+.contact-wrapper {
+    display: flex;
+    flex-wrap: wrap; /* Se adapta a móviles */
+    max-width: 1000px;
+    margin: 0 auto 60px;
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden; /* Para que los bordes redondos recorten el contenido */
+    box-shadow: 0 10px 30px rgba(0, 31, 63, 0.15); /* Sombra elegante */
+}
+
+/* LADO IZQUIERDO: INFO (Oscuro) */
+.contact-info-box {
+    flex: 1;
+    min-width: 300px;
+    background: linear-gradient(135deg, #001f3f 0%, #003366 100%);
+    padding: 40px;
+    color: white;
+    position: relative;
+}
+
+/* Decoración futurista sutil */
+.contact-info-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, rgba(0,212,255,0.1) 0%, transparent 70%);
+}
+
+.contact-info-box h3 {
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+    color: #00d4ff; /* Título Cian */
+}
+
+.info-intro {
+    font-size: 0.9rem;
+    margin-bottom: 40px;
+    opacity: 0.8;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.icon-circle {
+    width: 45px;
+    height: 45px;
+    background: rgba(255,255,255,0.1); /* Transparente */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    font-size: 1.2rem;
+    border: 1px solid rgba(0,212,255,0.3);
+}
+
+.info-detail strong {
+    display: block;
+    font-size: 0.8rem;
+    color: #00d4ff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.info-detail span {
+    font-size: 0.95rem;
+}
+
+/* LADO DERECHO: FORMULARIO (Claro) */
+.contact-form-box {
+    flex: 1.5; /* Un poco más ancho que la info */
+    min-width: 300px;
+    padding: 40px;
+    background-color: white;
+}
+
+.contact-form-box h3 {
+    font-family: 'Orbitron', sans-serif;
+    color: #003366;
+    margin-bottom: 30px;
+    font-size: 1.5rem;
+}
+
+/* Inputs con estilo futurista minimalista */
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.tech-form input, 
+.tech-form textarea {
+    width: 100%;
+    padding: 10px 0; /* Solo padding vertical */
+    border: none;
+    border-bottom: 2px solid #ddd; /* Solo línea abajo */
+    background: transparent;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+/* Efecto al hacer clic en el input */
+.tech-form input:focus, 
+.tech-form textarea:focus {
+    outline: none;
+    border-bottom-color: #00d4ff; /* Se enciende en Cian */
+}
+
+/* Botón de envío */
+.submit-btn {
+    background-color: #001f3f;
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 5px;
+    font-family: 'Orbitron', sans-serif;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+    width: 100%;
+}
+
+.submit-btn:hover {
+    background-color: #00d4ff;
+    color: #001f3f; /* Texto oscuro sobre fondo brillante */
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+}
+
+/* Mapa Decorativo */
+.map-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    height: 300px;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid #ddd;
+}
+
+.tech-map-placeholder {
+    width: 100%;
+    height: 100%;
+    background-color: #e0e6ed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #aaa;
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 2px;
+    background-image: radial-gradient(#ccc 1px, transparent 1px);
+    background-size: 20px 20px; /* Patrón de puntos */
+}
